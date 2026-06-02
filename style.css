@@ -1,0 +1,633 @@
+/* ==========================================================================
+   전통 오목 (Traditional Omok) - 100x100 대형화 스타일 시트
+   ========================================================================== */
+
+/* 디자인 시스템 변수 정의 */
+:root {
+    --bg-main: #181922; /* 차분한 서재 챠콜 배경 */
+    --bg-board: radial-gradient(circle, #eec78e 0%, #dca25e 100%); /* 신비국 명품 가야 오목판 */
+    --border-wood: #7e4b1a; /* 목재 테두리색 */
+    
+    /* 오목돌 */
+    --stone-black-radial: radial-gradient(circle at 30% 30%, #44454e 0%, #15161c 65%, #050608 100%);
+    --stone-white-radial: radial-gradient(circle at 30% 30%, #ffffff 0%, #f4f5f8 40%, #e2e4ea 80%, #babdc6 100%);
+    
+    /* 폰트 */
+    --font-traditional: 'Gowun Batang', serif;
+    --font-sans: 'Noto Sans KR', sans-serif;
+    
+    --transition-speed: 0.3s;
+}
+
+/* 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    max-width: 680px; /* 전체 너비를 680px로 유지하여 디자인 무너짐 방지 */
+    height: 100vh;
+    max-height: 960px;
+    background: radial-gradient(circle at center, #232530 0%, #111217 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 600px) {
+    #app-container {
+        height: 96vh;
+        border-radius: 20px;
+        border: 2px solid #5a3c1c;
+    }
+}
+
+/* 전통 배경 느낌의 은은한 오버레이 */
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.04;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0),
+                      radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 화면 트랜지션 정의 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.97);
+    transition: opacity var(--transition-speed) ease, 
+                transform var(--transition-speed) ease,
+                visibility var(--transition-speed);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
+}
+
+/* ==========================================================================
+   버튼 및 한지/목판 스타일 구성
+   ========================================================================== */
+.btn {
+    position: relative;
+    padding: 14px 28px;
+    font-family: var(--font-traditional);
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #a66a31 0%, #764417 100%);
+    color: #f7ecd8;
+    border: 1px solid #c28c53;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(166, 106, 49, 0.4);
+    background: linear-gradient(135deg, #b97a3f 0%, #875121 100%);
+}
+
+.btn-secondary {
+    background: #f7ecd8;
+    color: #4a2f13;
+    border: 1px solid #cca175;
+}
+
+.btn-secondary:hover {
+    background: #fff8eb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(247, 236, 216, 0.2);
+}
+
+/* ==========================================================================
+   1. 인트로 화면
+   ========================================================================== */
+.intro-content {
+    text-align: center;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.game-logo {
+    margin-bottom: 30px;
+}
+
+.logo-accent {
+    font-family: var(--font-traditional);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #cca175;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.game-logo h1 {
+    font-family: var(--font-traditional);
+    font-size: 4.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 40%, #cfa980 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.logo-sub {
+    font-size: 0.95rem;
+    color: #8c8f9c;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 15px;
+}
+
+.intro-visual {
+    position: relative;
+    width: 240px;
+    height: 80px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.visual-stone {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.stone-black {
+    background: var(--stone-black-radial);
+    border: 1px solid #1c1d24;
+    animation: bounceBlack 3s infinite alternate;
+}
+
+.stone-white {
+    background: var(--stone-white-radial);
+    border: 1px solid #dbdbe8;
+    animation: bounceWhite 3s infinite alternate-reverse;
+}
+
+.visual-line {
+    position: absolute;
+    left: 46px;
+    right: 46px;
+    height: 2px;
+    background: linear-gradient(90deg, #333, #ccc);
+    z-index: -1;
+}
+
+.intro-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 80%;
+}
+
+.intro-controls .btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.game-info-footer {
+    position: absolute;
+    bottom: 24px;
+    font-family: var(--font-traditional);
+    font-size: 0.9rem;
+    color: #717382;
+}
+
+/* ==========================================================================
+   2. 게임 대결 화면 (100x100 스크롤 대형화 지원)
+   ========================================================================== */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    z-index: 10;
+}
+
+.header-logo h2 {
+    font-family: var(--font-traditional);
+    font-size: 1.3rem;
+    color: #f7ecd8;
+    letter-spacing: 2px;
+}
+
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(247, 236, 216, 0.05);
+    border: 1px solid rgba(247, 236, 216, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.turn-text {
+    font-family: var(--font-traditional);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #f7ecd8;
+}
+
+.turn-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.turn-dot.user-turn {
+    background: var(--stone-black-radial);
+    border: 1px solid #000;
+}
+
+.turn-dot.pc-turn {
+    background: var(--stone-white-radial);
+    border: 1px solid #d0d0d8;
+}
+
+.game-status-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 8px;
+    z-index: 10;
+}
+
+.stat-card {
+    background: rgba(24, 25, 34, 0.6);
+    border: 1px solid rgba(247, 236, 216, 0.08);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    color: #717382;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    font-family: var(--font-traditional);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #cca175;
+}
+
+/* ==========================================================================
+   100x100 스크롤 대형 오목판 뷰포트
+   ========================================================================== */
+.board-wrapper {
+    width: 100%;
+    height: 60vh; /* 세로 길이를 60vh로 크게 확보하여 스크롤 쾌적화 */
+    display: block;
+    position: relative;
+    border-radius: 12px;
+    border: 3px solid #4a290a;
+    background: linear-gradient(135deg, #9e6427 0%, #5d360f 100%);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    overflow: auto; /* 양방향 스크롤 허용 */
+    z-index: 10;
+}
+
+/* 스크롤바 디자인 최적화 (목재/한지 분위기) */
+.board-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.board-wrapper::-webkit-scrollbar-track {
+    background: #3e2612;
+    border-radius: 6px;
+}
+.board-wrapper::-webkit-scrollbar-thumb {
+    background: #cca175;
+    border: 2px solid #3e2612;
+    border-radius: 6px;
+}
+.board-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #eec78e;
+}
+
+/* 100x100 바둑판: 가로세로 4,000px의 웅장한 크기 */
+.board-outer-wood {
+    width: 4000px;
+    height: 4000px;
+    padding: 20px; /* 외부 격자선 정돈용 패딩 */
+    position: relative;
+}
+
+/* 격자선을 CSS 반복 그라데이션으로 단 1개의 태그에 초고속 구현 */
+.omok-board {
+    position: relative;
+    width: 4000px;
+    height: 4000px;
+    background: var(--bg-board);
+    border: 1.5px solid #4d3013;
+    border-radius: 4px;
+    cursor: crosshair;
+    
+    /* 100x100 격자선 패턴 (셀당 40px) */
+    background-image: 
+        linear-gradient(to right, rgba(43, 27, 10, 0.42) 1.2px, transparent 1.2px),
+        linear-gradient(to bottom, rgba(43, 27, 10, 0.42) 1.2px, transparent 1.2px);
+    background-size: 40px 40px;
+    background-position: 20px 20px; /* 격자선을 40px 칸 정중앙에 교차시킴 */
+}
+
+/* 전통 화점 (Star-points) 절대 배치 스타일 */
+.star-point-marker {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #2b1b0a;
+    border-radius: 50%;
+    opacity: 0.9;
+    z-index: 1;
+    pointer-events: none;
+    transform: translate(-4px, -4px); /* 중앙 정렬 */
+    box-shadow: inset 1px 1px 1px rgba(0,0,0,0.5);
+}
+
+/* 마우스 호버 반투명 preview 가이드 돌 */
+.board-preview-stone {
+    position: absolute;
+    width: 34px; /* 40px 셀의 85% */
+    height: 34px;
+    border-radius: 50%;
+    z-index: 3;
+    opacity: 0.45;
+    pointer-events: none;
+    display: none; /* JS에서 위치 지정 후 노출 */
+    transform: scale(1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+/* 흑돌 차례일 때 호버 가이드 */
+#game-screen:not(.white-active) .board-preview-stone {
+    background: var(--stone-black-radial);
+}
+
+/* 백돌 차례일 때 호버 가이드 */
+#game-screen.white-active .board-preview-stone {
+    background: var(--stone-white-radial);
+}
+
+/* ==========================================================================
+   오목돌 절대 배치 디자인 (Obsidian Black & Clamshell White)
+   ========================================================================== */
+.stone {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    z-index: 5;
+    transform: scale(0);
+    animation: placeStone 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
+}
+
+@keyframes placeStone {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.stone-black-placed {
+    background: var(--stone-black-radial);
+    border: 1.5px solid #14151a;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45),
+                inset -3px -3px 6px rgba(0, 0, 0, 0.9),
+                inset 2px 2px 3px rgba(255, 255, 255, 0.12);
+}
+
+.stone-white-placed {
+    background: var(--stone-white-radial);
+    border: 1.5px solid #c8cad2;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35),
+                inset -2px -2px 5px rgba(0, 0, 0, 0.2),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* 오목 승리 강조 (금빛 펄스) */
+.stone.winning-stone {
+    animation: winPulse 1.2s infinite alternate ease-in-out;
+    z-index: 10;
+}
+
+.stone-black-placed.winning-stone {
+    border: 2px solid #dfa35b;
+    box-shadow: 0 0 15px #e4a853, 0 3px 6px rgba(0,0,0,0.45);
+}
+
+.stone-white-placed.winning-stone {
+    border: 2px solid #dfa35b;
+    box-shadow: 0 0 15px #e4a853, 0 3px 6px rgba(0,0,0,0.35);
+}
+
+@keyframes winPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); filter: brightness(1.15); }
+}
+
+/* 하단 버튼 배치 */
+.game-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    z-index: 10;
+}
+
+.game-controls .btn {
+    padding: 11px;
+    font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   3. 결과 화면
+   ========================================================================== */
+.result-container {
+    background: rgba(24, 25, 34, 0.85);
+    border: 2px solid #5a3c1c;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 24px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    z-index: 10;
+}
+
+.result-header {
+    margin-bottom: 20px;
+}
+
+.result-subtitle {
+    font-family: var(--font-traditional);
+    font-size: 0.9rem;
+    color: #717382;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+#result-title {
+    font-family: var(--font-traditional);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 8px;
+    color: #cca175;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.result-visual-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.winner-stone-display {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.winner-stone-display::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #cca175;
+    animation: pingIndicator 1.8s infinite ease-in-out;
+}
+
+@keyframes pingIndicator {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.result-message {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    max-width: 320px;
+    font-family: var(--font-traditional);
+}
+
+.result-stats {
+    background: rgba(247, 236, 216, 0.03);
+    border: 1px solid rgba(247, 236, 216, 0.1);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.res-stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+}
+
+.res-label {
+    color: #717382;
+}
+
+.res-value {
+    font-family: var(--font-traditional);
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.res-value.highlighted {
+    color: #cca175;
+}
+
+.result-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.result-controls .btn {
+    width: 100%;
+}

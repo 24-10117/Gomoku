@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전통 오목 - 명인 대결 (100×100)</title>
+    <!-- Google Fonts for traditional game theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- BACKGROUND DECORATIONS (Traditional feel) -->
+        <div class="bg-overlay"></div>
+        
+        <!-- INTRO SCREEN -->
+        <section id="intro-screen" class="screen active">
+            <div class="intro-content">
+                <div class="game-logo">
+                    <span class="logo-accent">전 통 오 목</span>
+                    <h1>명인전</h1>
+                    <span class="logo-sub">100 × 100 초대형 대국</span>
+                </div>
+                
+                <div class="intro-visual">
+                    <div class="visual-stone stone-black"></div>
+                    <div class="visual-line"></div>
+                    <div class="visual-stone stone-white"></div>
+                </div>
+                
+                <div class="intro-controls">
+                    <button id="btn-start-pve" class="btn btn-primary btn-glow">
+                        <span class="btn-text">컴퓨터 대전 (vs AI)</span>
+                        <span class="btn-light"></span>
+                    </button>
+                    <button id="btn-start-pvp" class="btn btn-secondary">
+                        <span class="btn-text">1:1 로컬 대전</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-info-footer">
+                <p>바둑판을 마우스나 터치로 스크롤하여 탐색할 수 있습니다</p>
+            </div>
+        </section>
+
+        <!-- GAME SCREEN -->
+        <section id="game-screen" class="screen">
+            <header class="game-header">
+                <div class="header-logo">
+                    <h2>전통 오목 (100×100)</h2>
+                </div>
+                <div class="turn-indicator" id="turn-indicator">
+                    <span class="turn-dot current-player-stone user-turn"></span>
+                    <span class="turn-text">흑돌(플레이어) 차례</span>
+                </div>
+            </header>
+
+            <main class="game-main">
+                <!-- Status Panel -->
+                <div class="game-status-panel">
+                    <div class="stat-card">
+                        <span class="stat-label">진행 수</span>
+                        <span class="stat-value" id="stat-turns">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">남은 빈 칸</span>
+                        <span class="stat-value" id="stat-empty">10000</span>
+                    </div>
+                </div>
+
+                <!-- Board Wrapper (Maximized scrollable viewport) -->
+                <div class="board-wrapper">
+                    <div class="board-outer-wood">
+                        <div id="board" class="omok-board">
+                            <!-- Canvas/CSS grid rendering programmatically -->
+                            <!-- Hover Preview Guide and Stones rendered absolutely by JS -->
+                            <div id="board-preview" class="board-preview-stone"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="game-controls">
+                    <button id="btn-reset" class="btn btn-secondary">
+                        <span>다시 시작</span>
+                    </button>
+                    <button id="btn-home" class="btn btn-secondary">
+                        <span>처음으로</span>
+                    </button>
+                </div>
+            </main>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="result-screen" class="screen">
+            <div class="result-container">
+                <div class="result-header">
+                    <span class="result-subtitle">대국 종료</span>
+                    <h1 id="result-title">대국 승리!</h1>
+                </div>
+
+                <div class="result-visual-showcase">
+                    <div class="winner-stone-display" id="winner-stone-display">
+                        <!-- Winner stone displayed here -->
+                    </div>
+                    <div id="result-message" class="result-message">
+                        플레이어가 대국에서 승리하였습니다.
+                    </div>
+                </div>
+
+                <div class="result-stats">
+                    <div class="res-stat-item">
+                        <span class="res-label">총 진행 수</span>
+                        <span class="res-value" id="res-stat-turns">0</span>
+                    </div>
+                    <div class="res-stat-item">
+                        <span class="res-label">대국 결과</span>
+                        <span class="res-value highlighted" id="res-stat-outcome">PLAYER WIN</span>
+                    </div>
+                </div>
+
+                <div class="result-controls">
+                    <button id="btn-replay" class="btn btn-primary btn-glow">
+                        <span class="btn-text">다시 대국하기</span>
+                    </button>
+                    <button id="btn-result-home" class="btn btn-secondary">
+                        <span>메인 화면으로</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Game Logic script -->
+    <script src="game.js"></script>
+</body>
+</html>
